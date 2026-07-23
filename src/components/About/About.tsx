@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import styled from "styled-components";
 
+import { glassCard } from "@/styles/globalStyles";
+
 export function About() {
   return (
     <Section id="about">
@@ -29,11 +31,33 @@ export function About() {
             abordagem une a precisão matemática do desenvolvimento com a sensibilidade do UX
             Design, resultando em produtos que resolvem problemas reais de negócio.
           </p>
+
+          <Stats>
+            {stats.map((stat, index) => (
+              <StatCard
+                key={stat.label}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ delay: index * 0.08, duration: 0.4 }}
+              >
+                <strong>{stat.value}</strong>
+                <span>{stat.label}</span>
+              </StatCard>
+            ))}
+          </Stats>
         </Right>
       </Container>
     </Section>
   );
 }
+
+const stats = [
+  { value: "+3 anos", label: "de experiência em frontend" },
+  { value: "+30", label: "componentes reutilizáveis arquitetados" },
+  { value: "41+", label: "abrigos monitorados em produção" },
+  { value: "3", label: "sistemas com impacto público real" },
+];
 
 const Section = styled.section`
   padding: 5rem 1.5rem;
@@ -79,5 +103,41 @@ const Right = styled.div`
 
   p + p {
     margin-top: 1.25rem;
+  }
+`;
+
+const Stats = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 2.5rem;
+`;
+
+const StatCard = styled(motion.div)`
+  ${glassCard}
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: ${({ theme }) => theme.colors.primary}66;
+  }
+
+  strong {
+    font-family: ${({ theme }) => theme.fonts.display};
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: ${({ theme }) => theme.colors.primary};
+  }
+
+  span {
+    font-family: ${({ theme }) => theme.fonts.body};
+    font-size: 0.8rem;
+    color: ${({ theme }) => theme.colors.onSurfaceVariant};
+    line-height: 1.4;
   }
 `;
