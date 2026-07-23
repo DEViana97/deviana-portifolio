@@ -39,6 +39,7 @@ export function Projects() {
                   sizes="(max-width: 768px) 100vw, 33vw"
                   loading="lazy"
                 />
+                {project.articleUrl ? <ImpactBadge>Impacto público</ImpactBadge> : null}
               </ImageWrap>
 
               <Body>
@@ -163,6 +164,22 @@ const ImageWrap = styled.div`
     filter: grayscale(100%);
     transition: filter 0.7s ease, transform 0.7s ease;
   }
+`;
+
+const ImpactBadge = styled.span`
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-family: ${({ theme }) => theme.fonts.mono};
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.colors.onPrimary};
+  background: ${({ theme }) => theme.colors.secondary};
+  box-shadow: 0 0 16px -4px ${({ theme }) => theme.colors.secondary}cc;
 `;
 
 const Body = styled.div`
