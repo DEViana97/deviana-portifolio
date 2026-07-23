@@ -1,19 +1,28 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { useRef } from "react";
 import styled from "styled-components";
 
 import { glassCard } from "@/styles/globalStyles";
 import { experienceItems } from "@/data/experience";
 
 export function Experience() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 0.8", "end 0.6"],
+  });
+  const lineProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+
   return (
     <Section id="experience">
       <Container>
         <Title>Jornada Profissional</Title>
 
-        <Timeline>
+        <Timeline ref={timelineRef}>
           <CenterLine />
+          <CenterLineFill style={{ scaleY: lineProgress }} />
 
           {experienceItems.map((item, index) => {
             const isLeft = index % 2 === 0;
@@ -82,6 +91,23 @@ const CenterLine = styled.div`
 
   @media (min-width: 768px) {
     display: block;
+  }
+`;
+
+const CenterLineFill = styled(motion.div)`
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform-origin: top;
+  width: 2px;
+  height: 100%;
+  background: ${({ theme }) => theme.colors.primary};
+  box-shadow: 0 0 12px ${({ theme }) => theme.colors.primary}80;
+
+  @media (min-width: 768px) {
+    display: block;
+    margin-left: -0.5px;
   }
 `;
 
