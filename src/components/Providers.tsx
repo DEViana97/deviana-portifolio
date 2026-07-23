@@ -1,5 +1,6 @@
 "use client";
 
+import { MotionConfig } from "framer-motion";
 import { ThemeProvider } from "styled-components";
 
 import { GlobalStyles } from "@/styles/globalStyles";
@@ -9,7 +10,7 @@ export function Providers({ children }: Readonly<{ children: React.ReactNode }>)
   return (
     <ThemeProvider theme={darkTheme}>
       <GlobalStyles />
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ThemeProvider>
   );
 }
