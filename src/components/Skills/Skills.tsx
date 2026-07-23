@@ -116,6 +116,12 @@ const Chip = styled.span<{ $highlight: boolean; $accent: "primary" | "secondary"
   font-weight: 500;
   padding: 0.25rem 0.75rem;
   border-radius: 0.5rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  cursor: default;
+
+  &:hover {
+    transform: translateY(-2px) scale(1.05);
+  }
 
   ${({ $highlight, $accent, theme }) =>
     $highlight
