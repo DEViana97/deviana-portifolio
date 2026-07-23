@@ -138,6 +138,8 @@ const Actions = styled.div`
 `;
 
 const PrimaryBtn = styled.a`
+  position: relative;
+  overflow: hidden;
   padding: 1rem 2rem;
   background: ${({ theme }) => theme.colors.primary};
   color: ${({ theme }) => theme.colors.onPrimary};
@@ -145,25 +147,43 @@ const PrimaryBtn = styled.a`
   font-weight: 700;
   border-radius: 0.75rem;
   box-shadow: 0 0 40px -10px ${({ theme }) => theme.colors.primary}4d;
-  transition: transform 0.2s, opacity 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s;
 
   &:hover {
-    transform: scale(1.02);
-    opacity: 0.9;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 0 50px -6px ${({ theme }) => theme.colors.primary}80;
   }
 `;
 
 const GhostBtn = styled.a`
+  position: relative;
+  overflow: hidden;
   padding: 1rem 2rem;
   border: 1px solid ${({ theme }) => theme.colors.primary}66;
   color: ${({ theme }) => theme.colors.primary};
   font-family: ${({ theme }) => theme.fonts.display};
   font-weight: 700;
   border-radius: 0.75rem;
-  transition: background 0.2s;
+  z-index: 0;
+  transition: color 0.3s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: ${({ theme }) => theme.colors.primary};
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    z-index: -1;
+  }
 
   &:hover {
-    background: ${({ theme }) => theme.colors.primary}1a;
+    color: ${({ theme }) => theme.colors.onPrimary};
+  }
+
+  &:hover::before {
+    transform: scaleX(1);
   }
 `;
 
